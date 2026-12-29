@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Burrow, a spring-powered hopping robot from Terra Labs. Shree Khangaonkar's custom Pico carrier PCB, power distribution, servo control, and sensor integration.">
+  <meta name="theme-color" content="#781f3a">
+  <title>Burrow | Shree Khangaonkar</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="burrow.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="/" aria-label="Shree Khangaonkar, home"><span class="brand-name">Shree Khangaonkar</span></a>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/aboutme">About</a><a href="/projects" aria-current="page">Work</a><a href="/contact">Contact</a></nav>
+    <div class="social-nav">
+      <a class="icon-link" href="https://www.linkedin.com/in/shree-khangaonkar/" target="_blank" rel="noopener noreferrer" aria-label="Shree on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.2H3.2V21h3.3V8.2ZM4.8 3A1.9 1.9 0 1 0 4.8 6.8 1.9 1.9 0 0 0 4.8 3ZM21 13.7c0-3.9-2.1-5.8-4.9-5.8-2.3 0-3.3 1.2-3.8 2.1V8.2H9V21h3.3v-6.3c0-1.7.3-3.3 2.4-3.3 2 0 2.1 1.9 2.1 3.4V21H21v-7.3Z"/></svg></a>
+      <a class="icon-link" href="https://github.com/reachshreek" target="_blank" rel="noopener noreferrer" aria-label="Shree on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.3-1.1-1.6-1.1-1.6-.9-.7.1-.7.1-.7 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.2 3 .9.1-.7.4-1.2.7-1.5-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.8 8c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1.1a9.5 9.5 0 0 1 5.1 0c2-1.4 2.8-1.1 2.8-1.1.6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="page-shell burrow-page">
+  <article>
+    <header class="burrow-intro">
+      <div>
+        <a class="burrow-back" href="/projects">&#8592; All projects</a>
+        <p class="burrow-team">Terra Labs</p>
+        <h1 class="page-title">Burrow</h1>
+        <p class="lede">A rabbit-inspired robot that stores energy in four spring-loaded legs. I designed and integrated the electrical system around a custom Raspberry Pi Pico carrier PCB that connects the robot’s power, servos, and sensors.</p>
+      </div>
+      <figure class="burrow-figure burrow-hero-figure">
+        <img class="burrow-robot-image" src="img/burrow/Burrow.jpeg" alt="The assembled Burrow prototype with a rabbit head and four exposed spring-and-rack legs" width="1200" height="1600" fetchpriority="high">
+        <figcaption>The assembled Burrow prototype.</figcaption>
+      </figure>
+    </header>
+
+    <div class="burrow-story">
+      <nav class="burrow-contents" aria-label="On this page">
+        <a href="#electrical-system">Electrical system</a>
+        <a href="#mechanism">Leg mechanism</a>
+        <a href="#firmware">Control firmware</a>
+        <a href="#pcb">PCB layout</a>
+        <a href="#demo-day">Demo day</a>
+      </nav>
+
+      <section class="burrow-section" id="electrical-system" aria-labelledby="electrical-title">
+        <h2 id="electrical-title">Electrical system</h2>
+        <p>The custom carrier PCB distributes power, routes the Pico’s commands to the four leg winders and two ear servos, and connects the switches and inertial measurement unit (IMU) to the controller. The timing problem is getting all four legs to the same point in the winding cycle so they can release together.</p>
+
+        <p>Note: all diagrams here were designed by me, I changed the colors and placement in each one to better fit this website's theme</p>
+        <figure class="burrow-figure burrow-system-figure">
+          <div class="burrow-diagram-scroll" tabindex="0" role="region" aria-label="Burrow electrical diagram. Scroll horizontally on small screens.">
+            <img src="img/burrow/electrical-architecture.svg" alt="The battery feeds a buck converter whose 5 V rail powers the Pico and six servos. The Pico sends PWM commands to the servos and reads four compression switches, four foot switches, and an arming switch. It supplies the IMU with 3.3 V and exchanges data with it over I²C. All connections share a common ground." width="1000" height="620">
+          </div>
+          <figcaption>Burrow’s planned carrier architecture for the switch-based hop cycle. <a href="img/burrow/electrical-architecture.svg">Open the full-size diagram</a>.</figcaption>
+        </figure>
+
+        <h3>Battery, regulation, and load current</h3>
+        <p>The battery design uses a three-cell LiPo pack, nominally 11.1 V and 12.6 V when fully charged. An external buck converter steps the battery voltage down to 5 V before it reaches the PCB. I routed that regulated 5 V rail to the Pico’s VSYS input and all six servo headers. Powering VSYS through this rail lets the Pico run from the battery with the laptop unplugged. The Pico’s 3.3 V output supplies the IMU.</p>
+        <p>The servos draw motor current from the 5 V rail and get their commands on separate signal wires. Sharing ground gives the servos and Pico the same reference for those commands. It also makes the return path part of the power design. A high-current servo transient can cause a voltage drop across the resistance of the wires, connectors, and board traces. On the shared rail, a large enough dip can reset the Pico while the springs are winding. The relevant load for checking the converter and wiring is the overlap between the winders, especially as they approach full compression.</p>
+
+        <h3>Direct PWM from the Pico</h3>
+        <p>The RP2040 generates the servo pulses with hardware pulse-width modulation (PWM). The driver uses a 20 ms frame (50 Hz) and a timer count of about 1 μs. On a continuous-rotation winder, a pulse near 1,500 μs is neutral. Pulse widths on either side of neutral request opposite directions, and the distance from neutral sets the speed command. The motor receives power through its supply pins, while the PWM line carries the command.</p>
+        <p>Each leg has an independent PWM output in the carrier design. Two outputs can share the RP2040’s frame timer and still have different pulse widths. The driver initializes each shared timer once, since reinitializing it would clear the other channel’s pulse. That allows one leg to stop or advance while the other winders keep their own commands. The two ear outputs can run independently of the hopping sequence.</p>
+
+        <figure class="burrow-figure burrow-media-figure burrow-ear-figure">
+          <video controls playsinline preload="metadata" width="464" height="832" aria-label="Burrow’s ear motion test">
+            <source src="img/burrow/ears.mp4" type="video/mp4">
+            <a href="img/burrow/ears.mp4">Watch Burrow’s ear motion test.</a>
+          </video>
+          <figcaption>The two ear servos move back and forth on their own PWM channels.</figcaption>
+        </figure>
+
+        <h3>Feedback and arming</h3>
+        <p>The mechanical switch inputs use normally open contacts to ground. The Pico’s pull-up holds the input high until the contact closes. The switch driver accepts a new state after 5 ms of stability by default, so contact bounce does not create several events from one closure.</p>
+        <dl class="burrow-feedback">
+          <div>
+            <dt>Max-compression switches</dt>
+            <dd>One switch per leg reports when the gear is near the end of its toothed arc. It gives the Pico a repeatable reference even when winding speed varies with spring load.</dd>
+          </div>
+          <div>
+            <dt>Foot-contact switches</dt>
+            <dd>The carrier has one input per foot. That gives the controller local contact information when the legs touch down at different times.</dd>
+          </div>
+          <div>
+            <dt>LSM6DS3 IMU</dt>
+            <dd>The IMU reports three axes of acceleration and three of angular velocity. It communicates over I²C, using SDA on GP12 and SCL on GP13. The hop firmware addresses the module at <code>0x6B</code>.</dd>
+          </div>
+          <div>
+            <dt>Arming switch</dt>
+            <dd>A dedicated GPIO input was included so an operator could give the firmware permission to begin automatic winding and release.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="burrow-section" id="mechanism" aria-labelledby="mechanism-title">
+        <h2 id="mechanism-title">How a leg winds and releases</h2>
+        <p>Each leg is a linear rack-and-spring module. A continuous-rotation TD-8135MG servo drives an intermediate gear and then a slip gear. The toothed portion of the slip gear draws the rack up into the housing and compresses the spring between the housing and the foot. The length of that toothed arc sets the available rack travel. When the toothless section reaches the rack, the teeth disengage and the spring drives the leg outward.</p>
+        <p>The switch is positioned before the gear reaches the gap, leaving room to stop with the rack still engaged. That is what lets one leg finish winding and wait for the other three. At takeoff, an early leg can push off while the others are still loaded, shifting the net push away from the center of mass and pitching or rolling the body.</p>
+
+        <div class="burrow-media-grid burrow-mechanism-media">
+          <figure class="burrow-figure">
+            <video controls playsinline preload="metadata" width="576" height="1024" aria-label="Burrow’s single-leg compression test">
+              <source src="img/burrow/leg.mp4" type="video/mp4">
+              <a href="img/burrow/leg.mp4">Watch Burrow’s single-leg compression test.</a>
+            </video>
+            <figcaption><strong>Single-leg test.</strong> Watch the motor turn the gear train as the rack retracts and compresses the spring.</figcaption>
+          </figure>
+          <figure class="burrow-figure">
+            <video controls playsinline preload="metadata" width="464" height="832" aria-label="Burrow’s full-robot compression test">
+              <source src="img/burrow/compress.mp4" type="video/mp4">
+              <a href="img/burrow/compress.mp4">Watch Burrow’s full-robot compression test.</a>
+            </video>
+            <figcaption><strong>Full-robot test.</strong> Unfortunately, our max-compression switches were delayed, so we had no way to synchronize the legs. They released at different times, and the bunny stayed on the ground.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Spring travel and stability</h3>
+        <p>The team modeled the four legs in MuJoCo using the Assembly 3 spacing of about 125 mm front to back and 91 mm side to side, with flat 40 × 60 mm feet. For an estimated linear spring rate of 1.0 N/mm and zero preload, peak rack force follows <var>F</var> = <var>kx</var>, and stored energy follows <var>E</var> = ½<var>kx</var><sup>2</sup>. Going from 80 to 100 mm of compression raises the modeled peak load from about 80 to 100 N per leg. The energy stored across the four springs rises from about 13 to 20 J.</p>
+        <table class="burrow-data">
+          <caption>MuJoCo results for the Assembly 3 geometry with matched release timing</caption>
+          <thead>
+            <tr><th scope="col">Stroke</th><th scope="col">Modeled rise</th><th scope="col">Upright after five hops</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">80 mm</th><td>≈52 cm</td><td>24 of 24</td></tr>
+            <tr><th scope="row">100 mm</th><td>≈81 cm</td><td>22 of 24</td></tr>
+          </tbody>
+        </table>
+        <p>The runs varied spring stiffness, center of mass, release timing, and floor grip across 24 simulated builds. The model represented release and rebound with simplified constraints. The comparison shows the trade-off the team was studying. Extra stroke stores more energy, while uneven release or a crooked landing becomes harder to recover from.</p>
+      </section>
+
+      <section class="burrow-section" id="firmware" aria-labelledby="firmware-title">
+        <h2 id="firmware-title">Control firmware</h2>
+
+        <h3>The intended hop cycle</h3>
+        <ol class="burrow-steps">
+          <li><strong>Arm.</strong> Wait for the operator to enable cycling.</li>
+          <li><strong>Wind each leg.</strong> Start the winders and stop each one as its max-compression input closes. The gear holds the rack while that leg waits.</li>
+          <li><strong>Release together.</strong> Once all four legs report ready, advance the gears into their release gaps together.</li>
+          <li><strong>Recover.</strong> Use foot contact and body motion to check for landing and settling before starting another winding cycle.</li>
+        </ol>
+      </section>
+
+      <section class="burrow-section" id="pcb" aria-labelledby="pcb-title">
+        <h2 id="pcb-title">The Pico carrier PCB</h2>
+        <p>The KiCad carrier is about 45 × 82.6 mm with two copper layers and a through-hole Pico footprint. A two-position screw terminal takes 5 V and ground from the external buck. Each of the six servo headers has ground, 5 V, and a PWM signal. Each of the nine switch headers brings out ground and one GPIO. Moving those connections onto a carrier gives the robot an assembly that can be wired and checked one leg at a time.</p>
+
+        <div class="burrow-media-grid">
+          <figure class="burrow-figure">
+            <img class="burrow-board-image" src="img/burrow/pcb-render.png" alt="Angled KiCad render of the Burrow carrier PCB and its connector layout" width="1432" height="1064" loading="lazy">
+            <figcaption>My Burrow carrier board, rendered in KiCad.</figcaption>
+          </figure>
+          <figure class="burrow-figure burrow-layout-figure">
+            <a href="img/burrow/pcb-layout.svg" aria-label="Open the Burrow PCB layout">
+              <img src="img/burrow/pcb-layout.svg" alt="Burrow PCB layout showing top and bottom copper traces, the board outline, and connector footprints around the Pico" width="700" height="1285" loading="lazy">
+            </a>
+            <figcaption>Top and bottom copper in the KiCad layout. Open the vector layout to zoom in on the traces.</figcaption>
+          </figure>
+        </div>
+
+        <table class="burrow-data">
+          <caption>GPIO assignments in the KiCad carrier design</caption>
+          <thead>
+            <tr><th scope="col">Interface</th><th scope="col">Pico GPIO</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Rear leg PWM, left / right</th><td>GP16 / GP17</td></tr>
+            <tr><th scope="row">Front leg PWM, left / right</th><td>GP14 / GP15</td></tr>
+            <tr><th scope="row">Ear PWM, left / right</th><td>GP8 / GP9</td></tr>
+            <tr><th scope="row">Max-compression switches, rear left / rear right / front left / front right</th><td>GP2 / GP3 / GP4 / GP5</td></tr>
+            <tr><th scope="row">Foot switches, same leg order</th><td>GP18 / GP19 / GP20 / GP21</td></tr>
+            <tr><th scope="row">Arming switch</th><td>GP22</td></tr>
+            <tr><th scope="row">IMU data / clock</th><td>GP12 / GP13</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="burrow-section" id="demo-day" aria-labelledby="demo-title">
+        <h2 id="demo-title">What made it to demo day</h2>
+        <p>Heavy rain in Los Angeles delayed the shipments, and the custom PCB didn’t arrive in time for demo day. I soldered the entire circuit on perfboard to get the electronics working. The max-compression switches were delayed too, so the controller was missing the four signals it needed to line up the legs before release.</p>
+
+        <figure class="burrow-figure burrow-media-figure burrow-perf-figure">
+          <img src="img/burrow/perf.jpeg" alt="A Raspberry Pi Pico and purple IMU breakout with soldered jumper wiring and servo leads" width="1206" height="1439" loading="lazy">
+          <figcaption>The demo-day electronics with the Pico, IMU, and servo connections.</figcaption>
+        </figure>
+
+        <h3>Bench bring-up</h3>
+        <p>I checked the power path with a multimeter and looked at the Pico’s servo pulses on an oscilloscope. The firmware had separate bench programs for the winders, ears, and IMU, which let me isolate one interface at a time. The USB winder test could set direction and speed and stop on a keypress or a three-second timeout. The IMU diagnostic checked the device ID over I²C and streamed acceleration and angular velocity over USB.</p>
+        <p>Burrow made a hop of about six inches (15 cm) in prototype testing. The work still pending at demo day was coordinating all four legs from their compression switches and repeating the full wind, release, and landing cycle.</p>
+        <a class="button primary" href="/projects">Back to projects</a>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="footer-shell"><span>&copy; <span data-year></span> Shree Khangaonkar</span><span>Bay Area + Los Angeles</span></div></footer>
+</body>
+</html>

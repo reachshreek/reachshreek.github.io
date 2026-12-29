@@ -80,6 +80,7 @@ main { flex: 1; }
 .project:nth-child(even) .project-media { order: 2; } .project-media { position: relative; min-width: 0; }
 .project-image, .carousel { width: 100%; aspect-ratio: 4/3; display: block; overflow: hidden; background: var(--paper-deep); }
 .project-image { object-fit: cover; } .project[data-project="cove"] .project-image { object-position: 50% 48%; }
+.burrow-board-image { display: block; object-fit: contain; padding: clamp(12px, 2.8vw, 32px); background: var(--paper-deep); }
 .project h2 { margin: 0 0 20px; font: 400 clamp(31px,4vw,49px)/1.04 var(--serif); letter-spacing: -.035em; }
 .project-description { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.72; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 25px 0 0; padding: 0; list-style: none; }
@@ -89,6 +90,8 @@ main { flex: 1; }
 .carousel { position: relative; } .carousel-track { height: 100%; display: flex; transition: transform 420ms cubic-bezier(.2,.7,.2,1); }
 .carousel-track img, .carousel-track video { width: 100%; min-width: 0; height: 100%; flex: 0 0 100%; display: block; object-fit: cover; }
 .carousel-track video { object-fit: contain; background: #171216; }
+.carousel-track .burrow-board-image { object-fit: contain; }
+.burrow-robot-image { object-position: center 22%; }
 .project-details { margin-top: 28px; }
 .carousel-mixed { aspect-ratio: auto; background: var(--ink); }
 .carousel-mixed .carousel-track { height: auto; aspect-ratio: 4/3; }

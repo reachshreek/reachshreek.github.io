@@ -1,0 +1,271 @@
+.burrow-page {
+  padding-bottom: clamp(48px, 7vw, 88px);
+}
+
+.burrow-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 76px);
+  padding: clamp(36px, 5vw, 64px) 0;
+}
+
+.burrow-back {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.burrow-back:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.burrow-team {
+  margin: 32px 0 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.burrow-intro .lede {
+  max-width: 460px;
+  margin: 20px 0 0;
+}
+
+.burrow-figure {
+  margin: 0;
+}
+
+.burrow-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.burrow-figure figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.burrow-story {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.burrow-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-bottom: 22px;
+}
+
+.burrow-contents a {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+
+.burrow-section h3 {
+  margin: 28px 0 10px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.burrow-feedback {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 30px;
+  margin: 18px 0 0;
+}
+
+.burrow-feedback > div {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.burrow-feedback dt {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.burrow-feedback dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.burrow-section {
+  padding: clamp(28px, 5vw, 50px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.burrow-section:last-child {
+  padding-bottom: 0;
+}
+
+.burrow-section h2 {
+  margin: 0 0 18px;
+  font: 400 clamp(30px, 4vw, 42px)/1.12 var(--serif);
+  letter-spacing: -.03em;
+}
+
+.burrow-section p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.burrow-section p:last-child {
+  margin-bottom: 0;
+}
+
+.burrow-data {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.burrow-data caption {
+  margin-bottom: 10px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.burrow-data th,
+.burrow-data td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.burrow-data thead {
+  background: var(--paper-deep);
+}
+
+.burrow-data th,
+.burrow-steps strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.burrow-steps {
+  margin: 0 0 24px;
+  padding-left: 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.burrow-steps li + li {
+  margin-top: 8px;
+}
+
+.burrow-hero-figure .burrow-robot-image {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.burrow-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.burrow-mechanism-media {
+  max-width: 640px;
+}
+
+.burrow-media-figure {
+  margin: 24px 0;
+}
+
+.burrow-ear-figure {
+  max-width: 280px;
+}
+
+.burrow-perf-figure {
+  max-width: 440px;
+}
+
+.burrow-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: var(--ink);
+}
+
+.burrow-system-figure {
+  margin: 24px 0;
+}
+
+.burrow-diagram-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.burrow-diagram-scroll img {
+  min-width: 720px;
+}
+
+.burrow-system-figure figcaption a {
+  text-underline-offset: 3px;
+}
+
+.burrow-layout-figure a {
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.burrow-layout-figure img {
+  width: min(100%, 390px);
+}
+
+.burrow-section .button {
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .burrow-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .burrow-hero-figure {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 600px) {
+  .burrow-media-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .burrow-mechanism-media {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 520px) {
+  .burrow-feedback {
+    grid-template-columns: 1fr;
+  }
+}

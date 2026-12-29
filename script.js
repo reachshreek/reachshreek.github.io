@@ -9,6 +9,7 @@ if (window.location.protocol === "file:") {
     "/aboutme": "aboutme.html",
     "/projects": "projects.html",
     "/cove": "cove.html",
+    "/burrow": "burrow.html",
     "/contact": "contact.html",
     "/Shree_Resume.pdf": "Shree_Resume.pdf"
   };
